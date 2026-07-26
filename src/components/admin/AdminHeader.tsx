@@ -1,11 +1,11 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { logout, selectCurrentUser } from "../../store/auth/authSlice";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../constants/routes";
 import { BellIcon, UserCircleIcon, ChevronDownIcon, CalendarIcon } from "@heroicons/react/24/outline";
 
-export const AdminHeader: React.FC = () => {
+export const AdminHeader = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const user = useAppSelector(selectCurrentUser);

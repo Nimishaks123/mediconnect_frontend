@@ -52,6 +52,20 @@ export default function AppointmentsList({
           label: "Cancelled",
         };
 
+      case "IN_PROGRESS":
+        return {
+          icon: CalendarClock,
+          text: "text-purple-600 font-semibold",
+          label: "In Progress",
+        };
+
+      case "NO_SESSION":
+        return {
+          icon: XCircle,
+          text: "text-amber-600",
+          label: "No Session",
+        };
+
       default:
         return {
           icon: CalendarClock,

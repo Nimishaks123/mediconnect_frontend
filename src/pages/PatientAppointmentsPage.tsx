@@ -9,8 +9,8 @@ type Appointment = {
   date: string; // YYYY-MM-DD
   startTime: string;
   endTime: string;
-  status: "CONFIRMED" | "PAYMENT_PENDING" | "CANCELLED" | "RESCHEDULED"| "COMPLETED";
-  //status: "CONFIRMED" | "PAYMENT_PENDING" | "CANCELLED" | "RESCHEDULED"|"COMPLETED";
+  status: "CONFIRMED" | "PAYMENT_PENDING" | "CANCELLED" | "RESCHEDULED" | "COMPLETED" | "IN_PROGRESS" | "NO_SESSION";
+
   paymentStatus: "SUCCESS" | "PENDING" | "FAILED" | "REFUNDED";
   refundAmount: number;
   cancellationCharge: number;
@@ -64,20 +64,19 @@ const [showReviewModal, setShowReviewModal] =
   const getFilteredAppointments = () => {
     switch (activeTab) {
       case "upcoming":
-  return appointments.filter(
-    (a) =>
-      a.status === "CONFIRMED" ||
-      a.status === "RESCHEDULED"
-  );
-       case "past":
-  return appointments.filter(
-    (a) =>
-      a.status === "COMPLETED" ||
-      (
-        a.date < todayStr &&
-        a.status !== "CANCELLED"
-      )
-  );
+        return appointments.filter(
+          (a) =>
+            a.status === "CONFIRMED" ||
+            a.status === "RESCHEDULED" ||
+            a.status === "IN_PROGRESS"
+        );
+      case "past":
+        return appointments.filter(
+          (a) =>
+            a.status === "COMPLETED" ||
+            a.status === "NO_SESSION" ||
+            (a.date < todayStr && a.status !== "CANCELLED")
+        );
       case "cancelled":
         return appointments.filter((a) => a.status === "CANCELLED");
       case "pending":
@@ -211,18 +210,23 @@ const [showReviewModal, setShowReviewModal] =
                 <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3 pt-4 sm:pt-0 border-t sm:border-t-0 border-gray-100 min-w-[140px]">
                   <div className="flex flex-col items-end gap-2">
                     <span
-                      className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${appt.status === "CONFIRMED"
+                      className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${
+                        appt.status === "CONFIRMED"
                           ? "bg-green-100 text-green-700"
                           : appt.status === "RESCHEDULED"
-                            ? "bg-blue-100 text-blue-700"
-                            : appt.status === "PAYMENT_PENDING"
-                              ? "bg-yellow-100 text-yellow-700"
-                              : "bg-red-100 text-red-700"
-                        }`}
+                          ? "bg-blue-100 text-blue-700"
+                          : appt.status === "IN_PROGRESS"
+                          ? "bg-purple-100 text-purple-700"
+                          : appt.status === "NO_SESSION"
+                          ? "bg-gray-100 text-gray-700"
+                          : appt.status === "PAYMENT_PENDING"
+                          ? "bg-yellow-100 text-yellow-700"
+                          : "bg-red-100 text-red-700"
+                      }`}
                     >
                       {appt.status}
                     </span>
-                    {(appt.status === "CONFIRMED" || appt.status === "RESCHEDULED") && (
+                    {(appt.status === "CONFIRMED" || appt.status === "RESCHEDULED" || appt.status === "IN_PROGRESS") && (
                        <button
                          onClick={(e) => {
                            e.stopPropagation();

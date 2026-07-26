@@ -206,9 +206,12 @@ const [prescriptionExists, setPrescriptionExists] =
           <div className="flex-1 space-y-2">
             <h1 className="text-4xl font-extrabold text-gray-900">{appointment.patientName}</h1>
             <div className="flex gap-4 items-center">
-              <span className={`text-xs uppercase font-black tracking-widest px-3 py-1.5 rounded-lg ${appointment.status === 'CONFIRMED' ? 'bg-emerald-100 text-emerald-700' :
-                  appointment.status === 'CANCELLED' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
-                }`}>
+              <span className={`text-xs uppercase font-black tracking-widest px-3 py-1.5 rounded-lg ${
+                appointment.status === 'CONFIRMED' ? 'bg-emerald-100 text-emerald-700' :
+                appointment.status === 'IN_PROGRESS' ? 'bg-purple-100 text-purple-700' :
+                appointment.status === 'NO_SESSION' ? 'bg-amber-100 text-amber-700' :
+                appointment.status === 'CANCELLED' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
+              }`}>
                 {appointment.status}
               </span>
               <span className="text-gray-400 font-bold text-sm">
@@ -248,25 +251,44 @@ const [prescriptionExists, setPrescriptionExists] =
           </button>
         </div>
 
-     {/* Action Buttons */}
+      {/* Action Buttons */}
 
 <>
+  {(appointment.status === "CONFIRMED" ||
+    appointment.status === "RESCHEDULED" ||
+    appointment.status === "IN_PROGRESS") && (
+    <div className="mb-6">
+      <button
+        onClick={() => navigate(`/video-call/${appointment.appointmentId}`)}
+        className="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-2xl shadow-lg shadow-purple-200 transition-all flex items-center justify-center gap-3 text-lg"
+      >
+        <span>🎥</span> Join Video Consultation
+      </button>
+    </div>
+  )}
+
   {appointment.status !== "CANCELLED" &&
     appointment.status !== "COMPLETED" && (
       <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-100">
-        <button
-          onClick={handleCancel}
-          className="flex-1 px-6 py-4 border-2 border-red-50 text-red-600 font-bold rounded-2xl hover:bg-red-50 hover:border-red-100 transition-all active:scale-95 text-lg"
-        >
-          Cancel Appointment
-        </button>
+        {(appointment.status === "CONFIRMED" || appointment.status === "RESCHEDULED") && (
+          <button
+            onClick={handleCancel}
+            className="flex-1 px-6 py-4 border-2 border-red-50 text-red-600 font-bold rounded-2xl hover:bg-red-50 hover:border-red-100 transition-all active:scale-95 text-lg"
+          >
+            Cancel Appointment
+          </button>
+        )}
 
-        <button
-          onClick={handleRescheduleClick}
-          className="flex-1 px-6 py-4 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-all shadow-lg shadow-gray-200 active:scale-95 text-lg"
-        >
-          Reschedule
-        </button>
+        {(appointment.status === "CONFIRMED" ||
+          appointment.status === "RESCHEDULED" ||
+          appointment.status === "NO_SESSION") && (
+          <button
+            onClick={handleRescheduleClick}
+            className="flex-1 px-6 py-4 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-all shadow-lg shadow-gray-200 active:scale-95 text-lg"
+          >
+            Reschedule
+          </button>
+        )}
       </div>
     )}
 

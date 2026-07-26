@@ -1,4 +1,4 @@
-import React, {
+import {
   useState,
   useEffect,
 } from "react";
@@ -30,7 +30,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-const DashboardHeader: React.FC = () => {
+const DashboardHeader = () => {
 
   const navigate = useNavigate();
 

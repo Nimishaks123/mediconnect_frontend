@@ -3,7 +3,7 @@ export type Appointment = {
   date: string;
   startTime: string;
   endTime: string;
-  status: "CONFIRMED" | "PAYMENT_PENDING" | "CANCELLED";
+  status: "CONFIRMED" | "PAYMENT_PENDING" | "CANCELLED" | "RESCHEDULED" | "COMPLETED" | "IN_PROGRESS" | "NO_SESSION";
   createdAt: string;
 
 doctor: {

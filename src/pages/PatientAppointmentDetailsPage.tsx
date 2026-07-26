@@ -142,7 +142,11 @@ const [prescriptionExists, setPrescriptionExists] =
 
   const canStartVideoCall = () => {
     if (!appointment) return false;
-    if (appointment.status !== "CONFIRMED" && appointment.status !== "RESCHEDULED") return false;
+    if (
+      appointment.status !== "CONFIRMED" &&
+      appointment.status !== "RESCHEDULED" &&
+      appointment.status !== "IN_PROGRESS"
+    ) return false;
     const now = new Date();
     const todayStr = now.toISOString().split("T")[0];
     if (appointment.date !== todayStr) return false;
@@ -169,7 +173,11 @@ const [prescriptionExists, setPrescriptionExists] =
 
   const todayStr = new Date().toISOString().split("T")[0];
   const isFuture = appointment.date >= todayStr;
-  const canCancel = isFuture && appointment.status !== "CANCELLED" && appointment.status !== "COMPLETED";
+  const canCancel = isFuture &&
+    appointment.status !== "CANCELLED" &&
+    appointment.status !== "COMPLETED" &&
+    appointment.status !== "IN_PROGRESS" &&
+    appointment.status !== "NO_SESSION";
 
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
@@ -197,11 +205,13 @@ const [prescriptionExists, setPrescriptionExists] =
           <div className="text-center sm:text-right">
              <span className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-black uppercase tracking-widest ${
                appointment.status === "CONFIRMED" ? "bg-green-100 text-green-700" :
+               appointment.status === "IN_PROGRESS" ? "bg-purple-100 text-purple-700" :
+               appointment.status === "NO_SESSION" ? "bg-amber-100 text-amber-700" :
                appointment.status === "CANCELLED" ? "bg-red-100 text-red-700" :
                appointment.status === "PAYMENT_PENDING" ? "bg-yellow-100 text-yellow-700" :
                "bg-blue-100 text-blue-700"
              }`}>
-               {appointment.status}
+                {appointment.status}
              </span>
           </div>
         </div>

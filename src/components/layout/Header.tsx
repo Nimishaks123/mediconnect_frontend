@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import SignupImage from "../../assets/image 16.png";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useAppSelector, useAppDispatch } from "../../store/hooks";
@@ -7,7 +7,7 @@ import {selectAuth,logout} from "../../store/auth/authSlice";
 import { ROUTES } from "../../constants/routes";
 import NotificationBell from "../NotificationBell";
 
-const Header: React.FC = () => {
+const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const dispatch = useAppDispatch();

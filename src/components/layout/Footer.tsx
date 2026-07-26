@@ -1,5 +1,4 @@
-import React from "react";
-const Footer: React.FC = () => {
+const Footer = () => {
   return (
     <footer className=" text-white px-10 py-10 
      w-full"  style={{ backgroundColor: "#0F4C81" }}>

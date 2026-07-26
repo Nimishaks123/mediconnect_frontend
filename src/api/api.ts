@@ -4,7 +4,7 @@ import type { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from "axio
 import { showError } from "../utils/toastUtils";
 import { API_ENDPOINTS } from "../constants/apiEndpoints";
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL ?? "http://localhost:4000/api";
+  import.meta.env.VITE_API_BASE_URL ?? "/api";
 
 export const api = axios.create({
   baseURL: API_BASE_URL,

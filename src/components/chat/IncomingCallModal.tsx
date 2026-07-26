@@ -1,4 +1,3 @@
-import React from "react";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { clearIncomingCall, setCallStatus } from "../../store/call/callSlice";
 import { socketService } from "../../services/socketService";
@@ -6,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { PhoneIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import { selectCurrentUser } from "../../store/auth/authSlice";
 
-const IncomingCallModal: React.FC = () => {
+const IncomingCallModal = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const user = useAppSelector(selectCurrentUser);

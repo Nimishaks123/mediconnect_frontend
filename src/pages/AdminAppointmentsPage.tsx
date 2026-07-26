@@ -58,6 +58,8 @@ export default function AdminAppointmentsPage() {
   const getStatusColor = (status: string) => {
     switch (status.toUpperCase()) {
       case "CONFIRMED": return "bg-emerald-50 text-emerald-700 border-emerald-100";
+      case "IN_PROGRESS": return "bg-purple-50 text-purple-700 border-purple-100";
+      case "NO_SESSION": return "bg-amber-50 text-amber-700 border-amber-100";
       case "CANCELLED": return "bg-rose-50 text-rose-700 border-rose-100";
       case "PENDING": return "bg-amber-50 text-amber-700 border-amber-100";
       case "COMPLETED": return "bg-blue-50 text-blue-700 border-blue-100";
@@ -106,7 +108,7 @@ export default function AdminAppointmentsPage() {
 
           {/* Status Chips */}
           <div className="lg:col-span-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-            {["", "CONFIRMED", "PENDING", "CANCELLED"].map((s) => (
+            {["", "CONFIRMED", "IN_PROGRESS", "NO_SESSION", "COMPLETED", "CANCELLED"].map((s) => (
               <button
                 key={s}
                 onClick={() => { setStatus(s); setPage(1); }}

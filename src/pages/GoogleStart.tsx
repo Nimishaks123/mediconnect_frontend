@@ -7,7 +7,7 @@ export default function GoogleStart() {
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search);
     const role = searchParams.get("role") || "patient";
-    window.location.href = `http://localhost:4000/api/auth/google?role=${role}`;
+    window.location.href = `${import.meta.env.VITE_API_BASE_URL}/auth/google?role=${role}`;
   }, [location.search]);
 
   return (

@@ -74,11 +74,11 @@ interface ChatBoxProps {
   };
 }
 
-const ChatBox: React.FC<ChatBoxProps> = ({
+const ChatBox = ({
   receiverId,
   receiverName,
   conversationId,
-}) => {
+}: ChatBoxProps) => {
 
   const navigate =
     useNavigate();
@@ -517,11 +517,6 @@ const res =
 
         {messages.map(
           (msg, index) => {
-            console.log(
-  "CHAT MESSAGE:",
-  msg
-);
-
             const isMe =
               msg.senderId ===
               user?.id;

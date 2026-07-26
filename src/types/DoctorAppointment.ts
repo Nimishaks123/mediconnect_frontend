@@ -10,7 +10,10 @@ export interface DoctorAppointment {
     | "COMPLETED"
     | "CANCELLED"
     | "CONFIRMED"
-    | "PAYMENT_PENDING";
+    | "RESCHEDULED"
+    | "PAYMENT_PENDING"
+    | "IN_PROGRESS"
+    | "NO_SESSION";
 
   paymentStatus:
     | "SUCCESS"
