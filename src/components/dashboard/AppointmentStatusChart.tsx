@@ -14,6 +14,19 @@ import type { AppointmentStatusAnalyticsItem } from "../../types/adminDashboard"
 
 const COLORS = ["#0ea5e9", "#22c55e", "#eab308", "#ef4444", "#a855f7", "#64748b"];
 
+const formatStatusLabel = (status: string) => {
+  switch (status) {
+    case "COMPLETED": return "Completed";
+    case "CANCELLED": return "Cancelled";
+    case "NO_SESSION": return "No Session";
+    case "IN_PROGRESS": return "In Progress";
+    case "CONFIRMED": return "Confirmed";
+    case "RESCHEDULED": return "Rescheduled";
+    case "PAYMENT_PENDING": return "Payment Pending";
+    default: return status;
+  }
+};
+
 export default function AppointmentStatusChart() {
   const [data, setData] = useState<AppointmentStatusAnalyticsItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,6 +50,11 @@ export default function AppointmentStatusChart() {
     load();
   }, []);
 
+  const renderLegendText = (value: string, entry: any) => {
+    const count = entry?.payload?.count ?? 0;
+    return `${formatStatusLabel(value)} (${count})`;
+  };
+
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
@@ -59,7 +77,7 @@ export default function AppointmentStatusChart() {
         Appointment Status
       </h2>
 
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={320}>
         <PieChart margin={{ top: 4, right: 16, left: 0, bottom: 4 }}>
           <Pie
             data={data}
@@ -76,13 +94,17 @@ export default function AppointmentStatusChart() {
             ))}
           </Pie>
           <Tooltip
+            formatter={(value, name) => [
+              value,
+              formatStatusLabel(String(name)),
+            ]}
             contentStyle={{
               borderRadius: "12px",
               border: "1px solid #e5e7eb",
               boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
             }}
           />
-          <Legend verticalAlign="bottom" height={36}/>
+          <Legend verticalAlign="bottom" formatter={renderLegendText} />
         </PieChart>
       </ResponsiveContainer>
     </div>

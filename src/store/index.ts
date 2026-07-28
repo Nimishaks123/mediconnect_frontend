@@ -13,7 +13,9 @@ import chatReducer from "./chat/chatSlice";
 import callReducer from "./call/callSlice";
 import prescriptionReducer from "./prescription/prescriptionSlice";
 import doctorAppointmentReducer
-from "./doctor/doctorAppointments/doctorAppointmentSlice"
+from "./doctor/doctorAppointments/doctorAppointmentSlice";
+import analyticsReportReducer from "./analytics/analyticsReportSlice";
+
 export const store = configureStore({
   reducer: {
     auth: authReducer,
@@ -30,6 +32,7 @@ export const store = configureStore({
     prescription:prescriptionReducer,
     doctorAppointments:
       doctorAppointmentReducer,
+    analyticsReport: analyticsReportReducer,
   },
 });
 

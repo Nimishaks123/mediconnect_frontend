@@ -187,5 +187,10 @@ PRESCRIPTIONS: {
 },
 PUBLIC: {
   STATS: "/public/stats",
+},
+REPORTS: {
+  ANALYTICS: "/admin/reports/analytics",
+  PDF: "/admin/reports/analytics/pdf",
+  EXCEL: "/admin/reports/analytics/excel",
 }
 }

@@ -11,6 +11,7 @@ import AdminWalletDetailsPage from "../pages/AdminWalletDetailsPage";
 import AdminSettingsPage from "../pages/AdminSettingsPage";
 import PlatformWalletPage from "../pages/PlatformWalletPage";
 import AdminDashboardPage from "../pages/AdminDashboardPage";
+import AdminAnalyticsReportsPage from "../pages/AdminAnalyticsReportsPage";
 import { ROUTES } from "../constants/routes";
 
 export const AdminRoutes = () => (
@@ -40,6 +41,10 @@ export const AdminRoutes = () => (
 <Route
   path={ROUTES.ADMIN_DASHBOARD}
   element={<AdminDashboardPage />}
+/>
+<Route
+  path={ROUTES.ADMIN_REPORTS}
+  element={<AdminAnalyticsReportsPage />}
 />
       </Route>
     </Route>

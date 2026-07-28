@@ -88,9 +88,7 @@ export default function DashboardOverview() {
   }
 
   return (
-
-    <section className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-
+    <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       <DashboardStatCard
         title="Total Revenue"
         value={`₹${overview.totalRevenue.toLocaleString()}`}
@@ -103,6 +101,13 @@ export default function DashboardOverview() {
         value={`₹${overview.platformRevenue.toLocaleString()}`}
         icon={<Wallet size={22} />}
         iconBg="bg-sky-100 text-sky-600"
+      />
+
+      <DashboardStatCard
+        title="Doctor Payouts"
+        value={`₹${(overview.doctorPayouts ?? 0).toLocaleString()}`}
+        icon={<Wallet size={22} />}
+        iconBg="bg-emerald-100 text-emerald-600"
       />
 
       <DashboardStatCard
@@ -120,6 +125,13 @@ export default function DashboardOverview() {
       />
 
       <DashboardStatCard
+        title="Pending Doctors"
+        value={overview.pendingDoctors ?? 0}
+        icon={<Clock size={22} />}
+        iconBg="bg-amber-100 text-amber-600"
+      />
+
+      <DashboardStatCard
         title="Appointments"
         value={overview.totalAppointments}
         icon={<CalendarDays size={22} />}
@@ -132,7 +144,6 @@ export default function DashboardOverview() {
         icon={<Clock size={22} />}
         iconBg="bg-yellow-100 text-yellow-600"
       />
-
     </section>
   );
 }

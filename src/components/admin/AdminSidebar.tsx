@@ -111,6 +111,7 @@ import {
   HiCalendar,
   HiCreditCard,
   HiCog,
+  HiChartBar,
 } from "react-icons/hi";
 
 import { ROUTES } from "../../constants/routes";
@@ -120,6 +121,11 @@ const menuItems = [
     label: "Dashboard",
     path: ROUTES.ADMIN_DASHBOARD,
     icon: HiHome,
+  },
+  {
+    label: "Analytics Reports",
+    path: ROUTES.ADMIN_REPORTS,
+    icon: HiChartBar,
   },
   {
     label: "Pending Doctors",

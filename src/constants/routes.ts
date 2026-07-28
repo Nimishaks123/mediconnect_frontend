@@ -47,5 +47,5 @@ export const ROUTES = {
   ADMIN_PLATFORM_WALLET: "/admin/platform-wallet",
 
   ADMIN_SETTINGS: "/admin/settings",
-
+  ADMIN_REPORTS: "/admin/reports",
 } as const;
