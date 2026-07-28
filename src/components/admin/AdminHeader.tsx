@@ -3,7 +3,8 @@ import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { logout, selectCurrentUser } from "../../store/auth/authSlice";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../constants/routes";
-import { BellIcon, UserCircleIcon, ChevronDownIcon, CalendarIcon } from "@heroicons/react/24/outline";
+import { UserCircleIcon, ChevronDownIcon, CalendarIcon } from "@heroicons/react/24/outline";
+import NotificationBell from "../NotificationBell";
 
 export const AdminHeader = () => {
   const dispatch = useAppDispatch();
@@ -46,10 +47,7 @@ export const AdminHeader = () => {
         </div>
 
         <div className="flex items-center gap-6">
-          <button className="relative text-gray-400 hover:text-gray-600 transition-colors">
-            <BellIcon className="w-6 h-6" />
-            <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
-          </button>
+          <NotificationBell />
 
           <div className="relative" ref={dropdownRef}>
             <button 

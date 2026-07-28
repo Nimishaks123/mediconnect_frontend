@@ -1,7 +1,20 @@
 import { useEffect, useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchNotifications, markAsRead } from "../store/notification/notificationSlice";
-import { BellIcon,ClockIcon, CreditCardIcon, ChatBubbleLeftIcon, ExclamationCircleIcon, XCircleIcon, ArrowPathIcon } from "@heroicons/react/24/outline";
+import { ROUTES } from "../constants/routes";
+import {
+  BellIcon,
+  ClockIcon,
+  CreditCardIcon,
+  ChatBubbleLeftIcon,
+  ExclamationCircleIcon,
+  XCircleIcon,
+  ArrowPathIcon,
+  UserPlusIcon,
+  CheckCircleIcon,
+} from "@heroicons/react/24/outline";
+
 const getTimeAgo = (date: Date) => {
   const seconds = Math.floor((new Date().getTime() - date.getTime()) / 1000);
   let interval = seconds / 31536000;
@@ -19,6 +32,7 @@ const getTimeAgo = (date: Date) => {
 
 export default function NotificationBell() {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { notifications, unreadCount, loading } = useAppSelector((state) => state.notifications);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -37,8 +51,12 @@ export default function NotificationBell() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleMarkAsRead = (id: string) => {
+  const handleNotificationClick = (id: string, type: string) => {
     dispatch(markAsRead(id));
+    if (type === "DOCTOR_REGISTRATION" || type === "DOCTOR_PROFILE_UPDATED") {
+      navigate(ROUTES.ADMIN_PENDING_DOCTORS);
+      setIsOpen(false);
+    }
   };
 
   const getIcon = (type: string) => {
@@ -48,6 +66,10 @@ export default function NotificationBell() {
       case "APPOINTMENT_RESCHEDULED": return <ArrowPathIcon className="w-5 h-5 text-amber-500" />;
       case "PAYMENT": return <CreditCardIcon className="w-5 h-5 text-emerald-500" />;
       case "CHAT": return <ChatBubbleLeftIcon className="w-5 h-5 text-purple-500" />;
+      case "DOCTOR_REGISTRATION": return <UserPlusIcon className="w-5 h-5 text-blue-600" />;
+      case "DOCTOR_APPROVED": return <CheckCircleIcon className="w-5 h-5 text-emerald-600" />;
+      case "DOCTOR_REJECTED": return <XCircleIcon className="w-5 h-5 text-red-600" />;
+      case "DOCTOR_PROFILE_UPDATED": return <ArrowPathIcon className="w-5 h-5 text-teal-600" />;
       default: return <ExclamationCircleIcon className="w-5 h-5 text-gray-500" />;
     }
   };
@@ -93,7 +115,7 @@ export default function NotificationBell() {
                 {notifications.map((n) => (
                   <div
                     key={n.id}
-                    onClick={() => handleMarkAsRead(n.id)}
+                    onClick={() => handleNotificationClick(n.id, n.type)}
                     className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors relative group ${!n.isRead ? "bg-blue-50/30" : ""}`}
                   >
                     <div className="flex gap-4">
