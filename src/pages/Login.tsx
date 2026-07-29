@@ -6,10 +6,10 @@ export default function Login() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Header />
-      <main className="flex-1 bg-gray-100">
+      <main className="flex-1">
         <LoginForm />
       </main>
-      <Footer/>
+      <Footer />
     </div>
   );
 }

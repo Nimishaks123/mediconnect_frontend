@@ -17,12 +17,19 @@ export interface Prescription {
   bookingId?: string;
   appointmentId: string;
 
+  patientName?: string;
+  patientAge?: number | string;
+  patientGender?: string;
+  patientId?: string;
+  userId?: string;
+
+  consultationDate?: string;
+  consultationTime?: string;
+  consultationMode?: string;
+
   diagnosis: string;
-
   medicines: Medicine[];
-
   notes?: string;
-
   createdAt?: string;
 
   doctor: PrescriptionDoctor;
