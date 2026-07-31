@@ -258,12 +258,12 @@ const [prescriptionExists, setPrescriptionExists] =
     appointment.status === "RESCHEDULED" ||
     appointment.status === "IN_PROGRESS") && (
     <div className="mb-6">
-      <button
+      {/* <button
         onClick={() => navigate(`/video-call/${appointment.appointmentId}`)}
         className="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-2xl shadow-lg shadow-purple-200 transition-all flex items-center justify-center gap-3 text-lg"
       >
         <span>🎥</span> Join Video Consultation
-      </button>
+      </button> */}
     </div>
   )}
 
