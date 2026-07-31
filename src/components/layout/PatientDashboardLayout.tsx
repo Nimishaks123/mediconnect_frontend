@@ -1,5 +1,5 @@
 import Sidebar from "../../components/dashboard/Sidebar";
-import DashboardHeader from "../dashboard/dashboardHeader";
+import DashboardHeader from "../dashboard/DashboardHeader";
 import { Outlet } from "react-router-dom";
 
 const PatientDashboardLayout = () => {
