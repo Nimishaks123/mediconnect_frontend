@@ -12,8 +12,10 @@ connect(userId: string) {
   if (this.socket) return;
 
   const baseUrl =
-    import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
-  const socketUrl = baseUrl.replace("/api", "");
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api";
+
+const url = new URL(baseUrl);
+const socketUrl = `${url.protocol}//${url.host}`;
 
  console.log("VITE_API_BASE_URL =", import.meta.env.VITE_API_BASE_URL);
 console.log("baseUrl =", baseUrl);
