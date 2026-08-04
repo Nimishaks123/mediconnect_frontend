@@ -6,7 +6,7 @@ import { TopPatients } from "../components/admin/TopPatients";
 const AdminDashboard = () => {
   return (
     <div className="space-y-8">
-      <StatCards />
+      <StatCards cards={[]} /> 
       <PerformanceChart />
 
       <section className="grid gap-6 lg:grid-cols-2">
