@@ -174,9 +174,9 @@ export default function AdminAppointmentsPage() {
                 </tr>
               ) : (
                 appointments.map((apt) => (
-                  <tr key={apt.appointmentId} className="hover:bg-blue-50/30 transition-all group">
+                  <tr key={apt.id} className="hover:bg-blue-50/30 transition-all group">
                     <td className="px-8 py-6">
-                      <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">#{apt.appointmentId.slice(-8)}</span>
+                      <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">#{apt.bookingId.slice(-8)}</span>
                     </td>
                     <td className="px-8 py-6">
                       <div className="flex items-center gap-4">
@@ -210,7 +210,7 @@ export default function AdminAppointmentsPage() {
                     </td>
                     <td className="px-8 py-6 text-right">
                       <Link
-                        to={`/admin/appointments/${apt.appointmentId}`}
+                        to={`/admin/appointments/${apt.id}`}
                         className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-gray-50 text-gray-400 hover:bg-blue-600 hover:text-white transition-all group-hover:shadow-lg group-hover:shadow-blue-200/50"
                       >
                         <ArrowTopRightOnSquareIcon className="w-5 h-5" />
