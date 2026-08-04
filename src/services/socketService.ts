@@ -15,9 +15,13 @@ connect(userId: string) {
     import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
   const socketUrl = baseUrl.replace("/api", "");
 
-  this.socket = io(socketUrl, {
-    query: { userId }
-  });
+ console.log("VITE_API_BASE_URL =", import.meta.env.VITE_API_BASE_URL);
+console.log("baseUrl =", baseUrl);
+console.log("socketUrl =", socketUrl);
+
+this.socket = io(socketUrl, {
+  query: { userId }
+});
 
   this.socket.on("new_message", (message) => {
     store.dispatch(addMessage(message));
