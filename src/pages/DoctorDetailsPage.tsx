@@ -15,7 +15,7 @@ from "react-hot-toast";
 import {
   getDoctorById,
 } from "../api/doctors";
-
+import { getDoctorSlotsForPatient ,type DoctorSlot} from "../api/schedule";
 import defaultDoctor
 from "../assets/default-doctor.jpeg";
 import Header from "../components/layout/Header";
@@ -31,6 +31,7 @@ import {
   Video,
 } from "lucide-react";
 import { getDoctorReviews } from "../api/review";
+import { fa } from "zod/v4/locales";
 
 export default function DoctorDetailsPage() {
 
@@ -50,6 +51,18 @@ export default function DoctorDetailsPage() {
   totalReviews: 0,
   reviews: [],
 });
+const [availability,setAvailability]=useState<{
+  loading:boolean;
+  error:boolean;
+  todaySlots:number;
+  nextAvailableDate:string|null;
+}>({
+  loading:true,
+  error:false,
+  todaySlots:0,
+  nextAvailableDate:null,
+
+})
 
   useEffect(() => {
 
@@ -109,6 +122,107 @@ export default function DoctorDetailsPage() {
 
   fetchReviews();
 }, [doctorId]);
+
+
+useEffect(()=>{
+  if(!doctorId) return;
+  let isMounted=true;
+  const fetchAvailabilty=async ()=>{
+    try{
+      setAvailability({
+        loading:true,
+        error:false,
+        todaySlots:0,
+        nextAvailableDate:null,
+
+      });
+      const today=new Date();
+      const formatDate=(date:Date)=>{
+      const year=date.getFullYear();
+      const month=String(
+        date.getMonth()+1).padStart(2,"0");
+      const day=String(date.getDate()).padStart(2,"0");
+      return `${year}-${month}-${day}`;
+      }
+      const from=formatDate(today);
+      const endDate=new Date(today);
+      endDate.setDate(endDate.getDate()+6);
+      const to=formatDate(endDate);
+      //fetch availability api
+      const res=await getDoctorSlotsForPatient(
+        doctorId,
+        from,
+        to
+      )
+      const now=new Date();
+      const validSlots:DoctorSlot[]=res.data.filter((slot)=>{
+        const slotEnd=new Date(`${slot.date}T${slot.endTime}:00`);
+        return slotEnd>now;
+
+      });
+      const todaySlots=validSlots.filter((slot)=>{
+        return slot.date===from;
+
+      });
+      const nextAvailableDate=validSlots.length>0?validSlots[0].date:null;
+      if(isMounted){
+        setAvailability({
+          loading:false,
+          error:false,
+          todaySlots:todaySlots.length,
+          nextAvailableDate,
+        });
+      }
+
+
+    }catch(error){
+      console.error("failed to fetch doctor availability",
+        error);
+        if(isMounted){
+          setAvailability({
+            loading:false,
+            error:true,
+            todaySlots:0,
+            nextAvailableDate:null,
+          });
+        }
+    }
+  }
+  fetchAvailabilty();
+  
+  return ()=>{
+    isMounted=false;
+  };
+},[doctorId]);
+const availabilityLabel = () => {
+  if (availability.loading) {
+    return "Checking availability...";
+  }
+
+  if (availability.error) {
+    return "Availability unavailable";
+  }
+
+  if (availability.todaySlots > 0) {
+    return "Available Today";
+  }
+
+  if (availability.nextAvailableDate) {
+    const date = new Date(
+      `${availability.nextAvailableDate}T00:00:00`
+    );
+
+    return `Available ${date.toLocaleDateString(
+      "en-IN",
+      {
+        day: "numeric",
+        month: "short",
+      }
+    )}`;
+  }
+
+  return "Currently Unavailable";
+};
 
   // LOADING
   if (loading) {
@@ -227,7 +341,7 @@ export default function DoctorDetailsPage() {
 
                       <CalendarDays className="w-4 h-4" />
 
-                      Available Today
+                      {availabilityLabel()}
 
                     </div>
 
@@ -422,14 +536,15 @@ export default function DoctorDetailsPage() {
 
                     <div>
 
-                      <p className="font-semibold text-green-700">
-                        Available Today
-                      </p>
-
-                      <p className="text-sm text-green-600">
-                        Instant appointment confirmation
-                      </p>
-
+<p className="text-sm text-green-600">
+  {availability.loading
+    ? "Checking appointment availability..."
+    : availability.error
+    ? "Unable to check availability"
+    : availability.todaySlots > 0 || availability.nextAvailableDate
+    ? "Choose a time slot to book your appointment"
+    : "No appointments currently available"}
+</p>
                     </div>
 
                   </div>
@@ -473,17 +588,18 @@ export default function DoctorDetailsPage() {
 
                 {/* BUTTON */}
                 <button
-                  onClick={() =>
-                    navigate(
-                      `/patient/appointments/${doctor._id}`
-                    )
-                  }
-                  className="w-full bg-sky-600 hover:bg-sky-700 text-white py-4 rounded-2xl font-semibold text-lg transition-all shadow-sm hover:shadow-md"
-                >
+  onClick={() => {
+    if (!doctorId) {
+      toast.error("Doctor ID is missing");
+      return;
+    }
 
-                  Book Appointment
-
-                </button>
+    navigate(`/patient/appointments/${doctorId}`);
+  }}
+  className="w-full bg-sky-600 hover:bg-sky-700 text-white py-4 rounded-2xl font-semibold text-lg transition-all shadow-sm hover:shadow-md"
+>
+  Book Appointment
+</button>
 
               </div>
             </div>
