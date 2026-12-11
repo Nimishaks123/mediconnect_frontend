@@ -31,7 +31,7 @@ import {
   Video,
 } from "lucide-react";
 import { getDoctorReviews } from "../api/review";
-import { fa } from "zod/v4/locales";
+
 
 export default function DoctorDetailsPage() {
 
